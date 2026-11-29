@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useMemo, useEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
 import Link from "next/link";
 import {
@@ -97,12 +98,12 @@ function VehiclesIntroSection() {
           <FadeIn delay={150}>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.workshop}
                   alt="Mancinelli's repair workshop servicing a range of vehicle makes"
                   width={800}
                   height={600}
-                  loading="eager"
+                  priority
                   className="h-72 w-full object-cover sm:h-80 lg:h-96"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent dark:from-[#1E2328]/80 dark:via-transparent" aria-hidden="true" />
@@ -180,11 +181,12 @@ function VehicleFilterSection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
       {/* Faint background image */}
-      <img
+      <Image
         src={IMG.road}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.06] dark:opacity-[0.08]"
       />
 
@@ -279,11 +281,12 @@ function HybridFeatureSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      <img
+      <Image
         src={IMG.ev}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.08] dark:opacity-[0.1]"
       />
       <div className="absolute inset-0 bg-[#F7F3EA]/70 dark:bg-[#1E2328]/80" aria-hidden="true" />
@@ -293,7 +296,7 @@ function HybridFeatureSection() {
           <FadeIn>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.ev}
                   alt="Electric vehicle being serviced by a technician"
                   width={800}
@@ -366,11 +369,12 @@ function VehiclesCTASection() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Contact Mancinelli's">
       {/* Background image with Ken Burns */}
-      <img
+      <Image
         src={IMG.redCar}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover animate-kenburns"
       />
       {/* Red overlay with multiply blend */}

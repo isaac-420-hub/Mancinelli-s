@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Calendar, Phone, ArrowRight, BookOpen, Clock, Tag,
   Snowflake, Battery, Gauge, Droplets, Eye, Thermometer,
@@ -111,12 +112,13 @@ function BlogHeroSection() {
           <FadeIn delay={150}>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.winter}
                   alt="Vehicle driving through snowy Denver winter conditions"
                   width={800}
                   height={600}
-                  loading="eager"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="h-72 w-full object-cover sm:h-80 lg:h-96"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent dark:from-[#1E2328]/80 dark:via-transparent" aria-hidden="true" />
@@ -144,11 +146,12 @@ function BlogHeroSection() {
 function FeaturedArticleSection() {
   return (
     <section id="featured" className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
-      <img
+      <Image
         src={IMG.snowCar}
         alt=""
+        fill
+        sizes="100vw"
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.06] dark:opacity-[0.08]"
       />
 
@@ -174,13 +177,12 @@ function FeaturedArticleSection() {
           <article className="group mt-14 overflow-hidden rounded-lg border border-[#F7F3EA]/10 bg-[#2A2F35] shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#B3261E]/40 hover:shadow-2xl">
             {/* Large image */}
             <div className="relative h-64 overflow-hidden sm:h-80 lg:h-96">
-              <img
+              <Image
                 src={IMG.snowCar}
                 alt="Car parked in snowy winter conditions with snow-covered windshield"
-                width={1400}
-                height={800}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 60vw"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E2328] via-[#1E2328]/30 to-transparent" aria-hidden="true" />
 
@@ -272,11 +274,12 @@ function AdditionalArticlesSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      <img
+      <Image
         src={IMG.road}
         alt=""
+        fill
+        sizes="100vw"
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.07]"
       />
 
@@ -635,13 +638,16 @@ function WinterArticleSection() {
 function BlogCTASection() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Request winter service">
-      <img
-        src={IMG.redCar}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
-      />
+      <div className="absolute inset-0">
+        <Image
+          src={IMG.redCar}
+          alt=""
+          fill
+          sizes="100vw"
+          aria-hidden="true"
+          className="object-cover animate-kenburns"
+        />
+      </div>
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />
       <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
 

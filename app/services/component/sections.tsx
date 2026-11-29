@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Wrench, Disc3, Cog, Snowflake, ScanSearch, Zap, Phone, MapPin,
@@ -15,7 +16,6 @@ import {
 // STOCK IMAGES — Picsum (always working, no 404)
 // هر seed یک تصویر ثابت می‌سازد که همیشه همان است
 // ============================================================================
-
 
 const IMG = {
   workshop: "/images/image 1.webp",
@@ -132,12 +132,12 @@ function ServicesIntroSection() {
             <div className="relative">
               {/* Main image */}
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/30 shadow-2xl">
-                <img
+                <Image
                   src={IMG.workshop}
                   alt="Mancinelli's professional auto repair workshop with ASE-certified technicians"
                   width={800}
                   height={500}
-                  loading="eager"
+                  priority
                   className="h-72 w-full object-cover sm:h-80 lg:h-96"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E2328]/80 via-[#1E2328]/20 to-transparent" aria-hidden="true" />
@@ -266,11 +266,12 @@ function ServiceCategoriesSection() {
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
       {/* Background image — واضح‌تر دیده شود */}
-      <img
+      <Image
         src={IMG.workshop}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.12] dark:opacity-[0.15]"
       />
       {/* Overlay خیلی ملایم برای خوانایی متن */}
@@ -305,7 +306,7 @@ function ServiceCategoriesSection() {
 
                   {/* Image block with hover zoom */}
                   <div className="relative h-44 overflow-hidden bg-[#1E2328]">
-                    <img
+                    <Image
                       src={cat.img}
                       alt={cat.alt}
                       width={800}
@@ -363,6 +364,7 @@ function ServiceCategoriesSection() {
     </section>
   );
 }
+
 // ============================================================================
 // SECTION 3 — MAINTENANCE CHECKER (with subtle background)
 // ============================================================================
@@ -449,11 +451,12 @@ function MaintenanceCheckerSection() {
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
       {/* Subtle background image */}
-      <img
+      <Image
         src={IMG.road}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.04]"
       />
 
@@ -651,11 +654,12 @@ function FAQSection() {
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#16191D]">
       {/* Faint background image */}
-      <img
+      <Image
         src={IMG.night}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.04] dark:opacity-[0.06]"
       />
 
@@ -665,7 +669,7 @@ function FAQSection() {
           <FadeIn>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.vintage}
                   alt="Classic American car representing Mancinelli's heritage since 1950"
                   width={800}
@@ -761,11 +765,12 @@ function ServicesCTASection() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Contact Mancinelli's">
       {/* Background image with Ken Burns */}
-      <img
+      <Image
         src={IMG.redCar}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover animate-kenburns"
       />
       {/* Red overlay with multiply blend */}

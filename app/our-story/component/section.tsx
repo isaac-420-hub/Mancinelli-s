@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Calendar, Phone, ArrowRight, ShieldCheck, Shield, Medal, Award,
@@ -11,7 +13,6 @@ import {
 // STOCK IMAGES
 // ============================================================================
 
-
 const IMG = {
   vintage: "/images/image 1.webp",
   workshop: "/images/image 2.webp",
@@ -20,10 +21,10 @@ const IMG = {
   team: "/images/image 5.webp",
 };
 
-
 // ============================================================================
 // SHARED HOOKS
 // ============================================================================
+
 function useInView() {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -65,18 +66,20 @@ function FadeIn({ children, className = "", delay = 0 }: { children: ReactNode; 
 // ============================================================================
 // SECTION 1 — STORY HERO
 // ============================================================================
+
 function StoryHeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-24 lg:py-32">
-      {/* Vintage background image with Ken Burns */}
-      <img
+      <Image
         src={IMG.vintage}
         alt=""
         aria-hidden="true"
-        loading="eager"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover animate-kenburns"
       />
-      {/* Dark overlay */}
+
       <div className="absolute inset-0 bg-[#1E2328]/85" aria-hidden="true" />
       <div className="absolute left-0 top-0 h-full w-2 bg-[#B3261E]" aria-hidden="true" />
 
@@ -121,7 +124,6 @@ function StoryHeroSection() {
             </div>
           </FadeIn>
 
-          {/* Decorative year watermark */}
           <FadeIn delay={300}>
             <div className="mt-16 flex items-center justify-center gap-6 text-[#F7F3EA]/30">
               <span className="h-px w-16 bg-[#F7F3EA]/20" aria-hidden="true" />
@@ -138,6 +140,7 @@ function StoryHeroSection() {
 // ============================================================================
 // SECTION 2 — FAMILY TIMELINE
 // ============================================================================
+
 function FamilyTimelineSection() {
   const milestones = [
     {
@@ -174,13 +177,13 @@ function FamilyTimelineSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      {/* Faint background */}
-      <img
+      <Image
         src={IMG.classicCar}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.07]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.05] dark:opacity-[0.07]"
       />
 
       <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
@@ -203,9 +206,7 @@ function FamilyTimelineSection() {
           </p>
         </FadeIn>
 
-        {/* Timeline */}
         <div className="relative mt-16 lg:mt-20">
-          {/* Vertical line — mobile: left side, desktop: center */}
           <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-[#B3261E]/30 md:left-1/2 md:-translate-x-1/2" aria-hidden="true" />
 
           <div className="space-y-12 md:space-y-0">
@@ -214,14 +215,12 @@ function FamilyTimelineSection() {
               return (
                 <FadeIn key={m.year} delay={i * 80}>
                   <div className="relative md:mb-20 md:last:mb-0">
-                    {/* Dot on the line */}
                     <div className="absolute left-6 top-0 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#B3261E] bg-[#F7F3EA] shadow-md md:left-1/2 dark:bg-[#1E2328]">
                       <span className="text-[12px] font-black uppercase tracking-wide text-[#B3261E]">
                         {m.year}
                       </span>
                     </div>
 
-                    {/* Content card */}
                     <div
                       className={`ml-20 md:ml-0 md:w-5/12 ${
                         isLeft
@@ -230,7 +229,6 @@ function FamilyTimelineSection() {
                       }`}
                     >
                       <article className="rounded-lg border border-[#1E2328]/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8 dark:border-[#F7F3EA]/10 dark:bg-[#2A2F35]">
-                        {/* Mobile year badge */}
                         <span className="mb-2 inline-block rounded-full bg-[#B3261E]/10 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#B3261E] md:hidden dark:bg-[#F87171]/10 dark:text-[#F87171]">
                           {m.year}
                         </span>
@@ -256,6 +254,7 @@ function FamilyTimelineSection() {
 // ============================================================================
 // SECTION 3 — STEVE MANCINELLI
 // ============================================================================
+
 function SteveMancinelliSection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
@@ -263,11 +262,9 @@ function SteveMancinelliSection() {
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          {/* Photo placeholder */}
           <FadeIn>
             <div className="relative">
               <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-lg border-2 border-[#B3261E]/40 bg-[#2A2F35] shadow-2xl">
-                {/* Placeholder content */}
                 <div className="flex flex-col items-center justify-center p-8 text-center">
                   <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-[#B3261E]/50 bg-[#B3261E]/10">
                     <Camera className="h-10 w-10 text-[#F87171]" aria-hidden="true" />
@@ -281,12 +278,10 @@ function SteveMancinelliSection() {
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1E2328]/60 via-transparent to-transparent" aria-hidden="true" />
               </div>
-              {/* Decorative offset frame */}
               <div className="absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-lg border-2 border-[#B3261E]/60" aria-hidden="true" />
             </div>
           </FadeIn>
 
-          {/* Text */}
           <FadeIn delay={150}>
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-[#B3261E]" aria-hidden="true" />
@@ -338,6 +333,7 @@ function SteveMancinelliSection() {
 // ============================================================================
 // SECTION 4 — CERTIFICATIONS & RECOGNITION
 // ============================================================================
+
 function CertificationsSection() {
   const certifications = [
     {
@@ -364,12 +360,13 @@ function CertificationsSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      <img
+      <Image
         src={IMG.workshop}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.07]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.05] dark:opacity-[0.07]"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -418,6 +415,7 @@ function CertificationsSection() {
 // ============================================================================
 // SECTION 5 — COMMUNITY INVOLVEMENT
 // ============================================================================
+
 function CommunitySection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
@@ -491,8 +489,8 @@ function CommunitySection() {
 // ============================================================================
 // SECTION 6 — OUR TEAM
 // ============================================================================
+
 function TeamSection() {
-  // Placeholder slots — no names or titles invented
   const teamSlots = [1, 2, 3, 4, 5, 6];
 
   return (
@@ -547,16 +545,19 @@ function TeamSection() {
 // ============================================================================
 // SECTION 7 — CLOSING CTA
 // ============================================================================
+
 function StoryCTASection() {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Request service at Mancinelli's">
-      <img
+    <section className="relative min-h-[400px] overflow-hidden py-20 lg:py-24" aria-label="Request service at Mancinelli's">
+      <Image
         src={IMG.redCar}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
+        fill
+        sizes="100vw"
+        className="object-cover animate-kenburns"
       />
+
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />
       <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
 
@@ -608,6 +609,7 @@ function StoryCTASection() {
 // ============================================================================
 // MAIN PAGE
 // ============================================================================
+
 export default function OurStoryPage() {
   return (
     <main>

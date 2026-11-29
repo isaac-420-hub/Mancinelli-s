@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, Calendar, ArrowRight } from "lucide-react";
 
 // --- Slides (add these WebP files to /public/images/) ---
@@ -195,7 +196,7 @@ export default function HeroSection() {
                   i === active ? "opacity-100" : "opacity-0 pointer-events-none"
                 }`}
               >
-                <img
+                <Image
                   src={slide.src}
                   alt={slide.alt}
                   width={1400}

@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Zap, Battery, Shield, Wrench, Calendar, Phone, Clock,
@@ -27,6 +29,7 @@ const IMG = {
 // ============================================================================
 // SHARED HOOKS
 // ============================================================================
+
 function useInView() {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -68,18 +71,20 @@ function FadeIn({ children, className = "", delay = 0 }: { children: ReactNode; 
 // ============================================================================
 // SECTION 1 — HERO
 // ============================================================================
+
 function HybridHeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-24 lg:py-32">
-      {/* Background image with Ken Burns */}
-      <img
+      <Image
         src={IMG.evWorkshop}
         alt=""
         aria-hidden="true"
-        loading="eager"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover animate-kenburns"
       />
-      {/* Overlay */}
+
       <div className="absolute inset-0 bg-[#1E2328]/85 dark:bg-[#1E2328]/90" aria-hidden="true" />
       <div className="absolute left-0 top-0 h-full w-2 bg-[#B3261E]" aria-hidden="true" />
 
@@ -128,6 +133,7 @@ function HybridHeroSection() {
 // ============================================================================
 // SECTION 2 — VEHICLES WE SERVICE
 // ============================================================================
+
 function VehiclesWeServiceSection() {
   const vehicles = [
     {
@@ -164,14 +170,15 @@ function VehiclesWeServiceSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      {/* Background image */}
-      <img
+      <Image
         src={IMG.mechanic}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.08] dark:opacity-[0.1]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.08] dark:opacity-[0.1]"
       />
+
       <div className="absolute inset-0 bg-[#F7F3EA]/70 dark:bg-[#1E2328]/80" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -195,20 +202,17 @@ function VehiclesWeServiceSection() {
           {vehicles.map((v, i) => (
             <FadeIn key={v.name} delay={i * 80}>
               <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-[#1E2328]/10 bg-white/70 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#B3261E]/40 hover:shadow-xl dark:border-[#F7F3EA]/10 dark:bg-[#2A2F35]/70">
-                {/* Image */}
                 <div className="relative h-48 overflow-hidden bg-[#1E2328]">
-                  <img
+                  <Image
                     src={v.img}
                     alt={v.alt}
-                    width={800}
-                    height={450}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent dark:from-[#1E2328]/70 dark:via-transparent" aria-hidden="true" />
                 </div>
 
-                {/* Content */}
                 <div className="relative z-10 flex flex-1 flex-col bg-white/50 p-7 backdrop-blur-sm dark:bg-[#2A2F35]/50">
                   <div className="mb-3 flex items-center gap-2">
                     <Zap className="h-5 w-5 text-[#B3261E] dark:text-[#F87171]" aria-hidden="true" />
@@ -240,6 +244,7 @@ function VehiclesWeServiceSection() {
 // ============================================================================
 // SECTION 3 — SPECIALIZED KNOWLEDGE
 // ============================================================================
+
 function SpecializedKnowledgeSection() {
   const cards = [
     {
@@ -264,12 +269,13 @@ function SpecializedKnowledgeSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
-      <img
+      <Image
         src={IMG.battery}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.06] dark:opacity-[0.08]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.06] dark:opacity-[0.08]"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -317,15 +323,17 @@ function SpecializedKnowledgeSection() {
 // ============================================================================
 // SECTION 4 — OUR APPROACH
 // ============================================================================
+
 function OurApproachSection() {
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      <img
+      <Image
         src={IMG.diagnostics}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.08] dark:opacity-[0.1]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.08] dark:opacity-[0.1]"
       />
       <div className="absolute inset-0 bg-[#F7F3EA]/70 dark:bg-[#1E2328]/80" aria-hidden="true" />
 
@@ -334,12 +342,12 @@ function OurApproachSection() {
           <FadeIn>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.mechanic}
                   alt="Technician performing diagnostic work on a vehicle"
                   width={800}
                   height={1000}
-                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="h-80 w-full object-cover sm:h-96 lg:h-[520px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent dark:from-[#1E2328]/80 dark:via-transparent" aria-hidden="true" />
@@ -406,6 +414,7 @@ function OurApproachSection() {
 // ============================================================================
 // SECTION 5 — FAQ
 // ============================================================================
+
 function HybridFAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -441,12 +450,13 @@ function HybridFAQSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
-      <img
+      <Image
         src={IMG.hybrid}
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.04] dark:opacity-[0.06]"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-[0.04] dark:opacity-[0.06]"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -454,12 +464,12 @@ function HybridFAQSection() {
           <FadeIn>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.evWorkshop}
                   alt="Electric vehicle charging station representing modern automotive service"
                   width={800}
                   height={1000}
-                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="h-80 w-full object-cover sm:h-96 lg:h-[520px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent dark:from-[#1E2328]/80 dark:via-transparent" aria-hidden="true" />
@@ -539,22 +549,23 @@ function HybridFAQSection() {
 // ============================================================================
 // SECTION 6 — APPOINTMENT CTA
 // ============================================================================
+
 function HybridCTASection() {
   const PHONE_HREF = "tel:+13037789761";
   const MAPS_URL =
     "https://www.google.com/maps/dir/?api=1&destination=375+Logan+Street+Denver+CO+80203";
 
   return (
-    <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Request Hybrid & EV Service">
-      {/* Background image with Ken Burns — URL مستقیم، بدون وابستگی به IMG */}
-      <img
+    <section className="relative min-h-[400px] overflow-hidden py-20 lg:py-24" aria-label="Request Hybrid & EV Service">
+      <Image
         src="/images/image 3.webp"
         alt=""
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
+        fill
+        sizes="100vw"
+        className="object-cover animate-kenburns"
       />
-      {/* Red overlay with multiply blend */}
+
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />
       <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
 
@@ -630,9 +641,11 @@ function HybridCTASection() {
     </section>
   );
 }
+
 // ============================================================================
 // MAIN PAGE
 // ============================================================================
+
 export default function HybridEVPage() {
   return (
     <main>

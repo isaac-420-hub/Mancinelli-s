@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Phone,
   MapPin,
@@ -409,7 +410,7 @@ function ProgressBar({ currentStep }: { currentStep: Step }) {
                   )}
                 </div>
                 <span
-                  className={`mt-2 hidden text-[12px] font-bold uppercase tracking-widest sm:block ${
+                  className={`mt-2 hidden text-xs font-bold uppercase tracking-widest sm:block ${
                     isActive
                       ? "text-[#F87171]"
                       : isCompleted
@@ -1113,12 +1114,13 @@ function AppointmentFormInner() {
 function AppointmentFormSection() {
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
-      <img
+      <Image
         src={IMG.workshop}
         alt=""
+        fill
+        sizes="100vw"
         aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.07]"
+        className="object-cover opacity-[0.05] dark:opacity-[0.07]"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
@@ -1163,7 +1165,7 @@ function ContactInformationSection() {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#9CA3AF]">Phone</p>
               <p className="mt-1 text-sm font-bold text-[#F7F3EA]">(303) 778-9761</p>
-              <p className="mt-0.5 text-[12px] text-[#6B7280]">[Confirm with client]</p>
+              <p className="mt-0.5 text-xs text-[#6B7280]">[Confirm with client]</p>
             </div>
           </a>
 
@@ -1256,13 +1258,16 @@ function GoogleMapsSection() {
 function ContactCTASection() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Call Mancinelli's">
-      <img
-        src={IMG.redCar}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover animate-kenburns"
-      />
+      <div className="absolute inset-0">
+        <Image
+          src={IMG.redCar}
+          alt=""
+          fill
+          sizes="100vw"
+          aria-hidden="true"
+          className="object-cover animate-kenburns"
+        />
+      </div>
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />
       <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
 

@@ -1,7 +1,9 @@
+
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Calendar, Phone, ArrowRight, Scissors, Tag, Clock,
   CheckCircle2, Printer, X, AlertCircle,
@@ -10,7 +12,6 @@ import {
 // ============================================================================
 // STOCK IMAGES
 // ============================================================================
-
 
 const IMG = {
   vintage: "/images/image 1.webp",
@@ -147,7 +148,7 @@ function SpecialsHeroSection() {
           <FadeIn delay={150}>
             <div className="relative">
               <div className="relative overflow-hidden rounded-lg border-2 border-[#B3261E]/40 shadow-2xl">
-                <img
+                <Image
                   src={IMG.vintage}
                   alt="Vintage service station representing Mancinelli's heritage since 1950"
                   width={800}
@@ -434,11 +435,13 @@ function CouponCardsSection() {
   return (
     <section id="coupons" className="relative overflow-hidden bg-[#1E2328] py-20 lg:py-28 dark:bg-[#16191D]">
       {/* Faint background */}
-      <img
+      <Image
         src={IMG.workshop}
         alt=""
         aria-hidden="true"
         loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.07]"
       />
 
@@ -506,11 +509,13 @@ function CouponCardsSection() {
 function SpecialsCTASection() {
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Request service at Mancinelli's">
-      <img
+      <Image
         src={IMG.redCar}
         alt=""
         aria-hidden="true"
         loading="lazy"
+        fill
+        sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover animate-kenburns"
       />
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />

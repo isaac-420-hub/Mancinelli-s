@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -58,7 +59,7 @@ function TrustBarSection() {
   ];
   return (
     <section className="relative overflow-hidden bg-[#1E2328] py-12 dark:bg-[#16191D]" aria-label="Why trust Mancinelli's">
-      <img src={IMG.workshop} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-[0.07]" />
+      <Image src={IMG.workshop} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-[0.07]" />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-0">
           {items.map((item, i) => {
@@ -125,7 +126,7 @@ function ServicesOverviewSection() {
                 <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-[#1E2328]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#B3261E]/40 hover:shadow-xl dark:border-[#F7F3EA]/10 dark:bg-[#2A2F35]">
                   {/* Image block — فقط این overflow-hidden دارد */}
                   <div className="relative h-44 overflow-hidden bg-[#1E2328]">
-                    <img src={s.img} alt={s.alt} width={800} height={450} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                    <Image src={s.img} alt={s.alt} width={800} height={450} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#1E2328]/60 via-transparent to-transparent" aria-hidden="true" />
                   </div>
 
@@ -168,7 +169,7 @@ function HybridEVSection() {
 
   return (
     <section className="relative overflow-hidden py-24 lg:py-32" aria-label="Hybrid and electric vehicle services">
-      <img src={IMG.night} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns" />
+      <Image src={IMG.night} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 h-full w-full object-cover animate-kenburns" />
       <div className="absolute inset-0 bg-[#1E2328]/85 dark:bg-[#1E2328]/90" aria-hidden="true" />
       <div className="absolute left-0 top-0 h-full w-2 bg-[#B3261E]" aria-hidden="true" />
 
@@ -262,7 +263,7 @@ function AmenitiesSection() {
               <FadeIn key={a.title} delay={i * 80}>
                 <div className="group overflow-hidden rounded-lg border border-[#1E2328]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-[#F7F3EA]/10 dark:bg-[#2A2F35]">
                   <div className="relative h-36 overflow-hidden bg-[#1E2328]">
-                    <img src={a.img} alt={a.alt} width={600} height={400} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                    <Image src={a.img} alt={a.alt} width={600} height={400} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
                     <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md transition-transform duration-300 group-hover:scale-110">
@@ -318,7 +319,7 @@ function OurStoryPreviewSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <FadeIn>
             <div className="relative mb-10 overflow-hidden rounded-lg border-2 border-[#B3261E]/50 shadow-2xl">
-              <img src="/images/image 3.webp" alt="Classic vintage car interior, evoking the shop's 1950s origins" width={1000} height={600} loading="lazy" className="h-56 w-full object-cover sm:h-64" />
+              <Image src="/images/image 3.webp" alt="Classic vintage car interior, evoking the shop's 1950s origins" width={1000} height={600} loading="lazy" className="h-56 w-full object-cover sm:h-64" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E2328]/80 to-transparent" aria-hidden="true" />
               <p className="absolute bottom-4 left-5 text-xs font-bold uppercase tracking-widest text-[#F7F3EA]/80">Where it all began · 1950</p>
             </div>
@@ -368,7 +369,7 @@ function OurStoryPreviewSection() {
 function TestimonialsSection() {
   return (
     <section className="relative overflow-hidden bg-[#F7F3EA] py-20 lg:py-24 dark:bg-[#1E2328]">
-      <img src={IMG.workshop} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-[0.04]" />
+      <Image src={IMG.workshop} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 h-full w-full object-cover opacity-[0.04]" />
       <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <FadeIn className="mx-auto max-w-3xl text-center">
           <div className="mb-4 flex items-center justify-center gap-3">
@@ -416,7 +417,7 @@ function FinalCTASection() {
 
   return (
     <section className="relative overflow-hidden py-20 lg:py-24" aria-label="Contact Mancinelli's">
-      <img src={IMG.redCar} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns" />
+      <Image src={IMG.redCar} alt="" aria-hidden="true" fill sizes="100vw" className="absolute inset-0 h-full w-full object-cover animate-kenburns" />
       <div className="absolute inset-0 bg-[#B3261E]/85 mix-blend-multiply" aria-hidden="true" />
       <div className="absolute inset-0 bg-[#1E2328]/40" aria-hidden="true" />
 

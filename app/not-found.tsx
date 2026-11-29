@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -30,12 +31,14 @@ import {
 export default function NotFound() {
   return (
     <section className="relative min-h-[calc(100vh-5rem)] overflow-hidden bg-[#F7F3EA] py-20 lg:py-28 dark:bg-[#1E2328]">
-      {/* Faint workshop background */}
-      <img
+      {/* Faint workshop background - next/image */}
+      <Image
         src="/images/image 4.webp"
         alt=""
+        fill
+        sizes="100vw"
+        priority={false}
         aria-hidden="true"
-        loading="lazy"
         className="absolute inset-0 h-full w-full object-cover opacity-[0.06] dark:opacity-[0.08]"
       />
 
